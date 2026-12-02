@@ -29,7 +29,8 @@ const WARN = { team: 30, pilot: 15 };
 
 const sounds = {
   warn: new Audio(new URL("sounds/warning.mp3", ASSET_BASE).href),
-  finish: new Audio(new URL("sounds/timeout.mp3", ASSET_BASE).href)
+  finish: new Audio(new URL("sounds/timeout.mp3", ASSET_BASE).href),
+  start: new Audio(new URL("sounds/start.mp3", ASSET_BASE).href)
 };
 
 Object.values(sounds).forEach(audio => {
