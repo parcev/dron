@@ -577,7 +577,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b || b.disabled) return;
   const a = b.dataset.a, id = b.dataset.id, t = S.tab, s = S[ t ];
   if (a === "tab") { if (id !== t) { resetAll(); S.tab = id } }
-  else if (a === "start") { const m = T[ t ]; if (m.run) { m.left = Math.max(0, Math.ceil((m.end - Date.now()) / 1000)); m.run = false } else { if (m.left === 0) m.left = TABS[ t ][ 1 ]; m.end = Date.now() + m.left * 1000; m.run = true; m.warned = m.left <= (WARN[ t ] || 0); if (isFreshStart) sound("start"); } pushTimer() }
+  else if (a === "start") { const m = T[ t ]; const isFreshStart = m.left === TABS[t][1]; if (m.run) { m.left = Math.max(0, Math.ceil((m.end - Date.now()) / 1000)); m.run = false } else { if (m.left === 0) m.left = TABS[ t ][ 1 ]; m.end = Date.now() + m.left * 1000; m.run = true; m.warned = m.left <= (WARN[ t ] || 0); if (isFreshStart) sound("start"); } pushTimer() }
   else if (a === "snd") { S.mute = !S.mute; }
   else if (a === "fs") { openFs() }
   else if (a === "fsx") { closeFs() }
